@@ -1,5 +1,3 @@
-# kuga-portfolio
-
 Vite + React + TypeScript で作るポートフォリオサイトです。Cloudflare Workers の静的アセットとして配信する構成です。
 
 ## ローカル開発

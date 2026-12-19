@@ -1,0 +1,86 @@
+#root { min-height: 100svh; }
+
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 12px 16px; color: #080808; background: #fff; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+
+.book-section { height: 490svh; }
+.book-stage { position: sticky; top: 0; display: grid; height: 100svh; overflow: hidden; place-items: center; perspective: 1800px; }
+.book { position: relative; width: min(860px, calc(100vw - 96px)); height: min(520px, 72svh); transform-style: preserve-3d; }
+.book-base, .book-leaf { position: absolute; top: 0; right: 0; width: 50%; height: 100%; }
+.book-leaf { transform-origin: left center; transform-style: preserve-3d; }
+.book-base { z-index: 0; }
+.book-experience-leaf { z-index: 1; }
+.book-mobile-experience-leaf { display: none; }
+.book-about-leaf { z-index: 3; }
+.book-cover { z-index: 4; }
+.book-face { position: absolute; inset: 0; display: block; padding: clamp(28px, 4vw, 48px); border: 1px solid #505050; background: #141414; box-shadow: 12px 20px 40px #0009, inset 8px 0 20px #0006; backface-visibility: hidden; }
+.book-face-back { transform: rotateY(180deg); box-shadow: -12px 20px 40px #0009, inset -8px 0 20px #0006; }
+.book-base.book-face { position: absolute; right: 0; left: auto; }
+.cover-front, .cover-back { display: flex; flex-direction: column; justify-content: space-between; }
+.cover-front { background: #0d0d0d; }
+.cover-front > span { color: #c6c6c6; font-size: 12px; letter-spacing: .06em; }
+.cover-front h1 { margin: 0; font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: clamp(22px, 2.8vw, 32px); font-weight: 400; letter-spacing: .08em; }
+.cover-back { background: #111; }
+.cover-back > span { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: 18px; }
+.profile-photo { display: block; width: min(60%, 190px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: center 62%; }
+.page-content { display: flex; height: 100%; flex-direction: column; }
+.page-content h2, .works-title-page h2 { margin: 0; font-size: 15px; font-weight: 500; }
+.about-page { justify-content: space-between; }
+.about-page p { margin: 0; font-size: clamp(17px, 1.8vw, 23px); line-height: 1.85; }
+.mobile-profile { display: none; }
+.experience-list { display: grid; gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+.experience-list > li { padding-bottom: 13px; border-bottom: 1px solid #383838; }
+.experience-list > li:last-child { border-bottom: 0; }
+.experience-period { color: #bcbcbc; font-size: 11px; }
+.experience-list h3 { margin: 4px 0 0; font-size: 15px; font-weight: 400; line-height: 1.4; }
+.experience-list p { margin: 3px 0 0; color: #bcbcbc; font-size: 11px; }
+.page-continued { color: #aaa; font-size: 10px; font-weight: 400; }
+.summer-programs { display: grid; gap: 5px; margin: 10px 0 0; padding: 0; list-style: none; }
+.summer-programs li { font-size: 12px; line-height: 1.4; }
+.summer-programs span { color: #bcbcbc; font-size: 11px; }
+.works-title-page { display: flex; flex-direction: column; justify-content: space-between; }
+.works-page { justify-content: space-between; }
+.works-page h2 { display: none; }
+.works-page article h3 { margin: 0 0 20px; font-size: 28px; font-weight: 400; }
+.works-page article p { margin: 0 0 24px; color: #d0d0d0; font-size: 15px; line-height: 1.8; }
+.works-page article a { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; border-bottom: 1px solid #aaa; font-size: 13px; text-decoration: none; }
+.works-page article a:hover { border-color: #fff; }
+.static-book { display: none; }
+
+@media (max-width: 640px) {
+  .book-section { height: 620svh; }
+  .book { width: min(calc(100vw - 48px), 310px); height: min(440px, calc(100svh - 96px)); }
+  .book-base, .book-leaf { width: 100%; }
+  .book-face { padding: 26px 22px; }
+  .book-face-back { display: none; }
+  .book-mobile-experience-leaf { display: block; z-index: 2; }
+  .cover-front h1 { font-size: 26px; }
+  .page-content h2 { font-size: 15px; }
+  .about-page p { font-size: 19px; }
+  .mobile-profile { display: block; }
+  .mobile-profile .profile-photo { width: 104px; }
+  .experience-list { gap: 15px; margin-top: 26px; }
+  .experience-list > li { padding-bottom: 11px; }
+  .experience-list h3 { font-size: 15px; }
+  .summer-programs { gap: 7px; }
+  .summer-programs li { font-size: 13px; }
+  .works-page h2 { display: block; }
+}
+
+@media (max-width: 360px) {
+  .book-face { padding: 22px 17px; }
+  .experience-list { gap: 10px; margin-top: 20px; }
+  .experience-list h3 { font-size: 14px; }
+  .summer-programs { gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-section { display: none; }
+  .static-book { display: grid; gap: 32px; width: min(100% - 40px, 700px); margin: 50px auto; }
+  .static-book > section { padding: 30px; border: 1px solid #505050; background: #141414; }
+  .static-book h1 { margin: 0 0 34px; font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: 27px; font-weight: 400; }
+  .static-book .page-content { height: auto; gap: 24px; }
+  .static-book .mobile-profile { display: block; }
+  .static-book .experience-list { margin: 0; }
+  .static-book .works-page h2 { display: block; }
+}

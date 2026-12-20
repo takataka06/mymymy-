@@ -1,5 +1,7 @@
 #root { min-height: 100svh; }
 
+@font-face { font-family: 'Yuji Mai Cover'; src: url('/fonts/yuji-mai-cover.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+
 .skip-link { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 12px 16px; color: #080808; background: #fff; transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
 
@@ -17,9 +19,13 @@
 .book-face-back { transform: rotateY(180deg); box-shadow: -12px 20px 40px #0009, inset -8px 0 20px #0006; }
 .book-base.book-face { position: absolute; right: 0; left: auto; }
 .cover-front, .cover-back { display: flex; flex-direction: column; justify-content: space-between; }
-.cover-front { background: #0d0d0d; }
-.cover-front > span { color: #c6c6c6; font-size: 12px; letter-spacing: .06em; }
-.cover-front h1 { margin: 0; font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: clamp(22px, 2.8vw, 32px); font-weight: 400; letter-spacing: .08em; }
+.cover-front { justify-content: flex-start; background: #0d0d0d; }
+.cover-front h1 { display: flex; align-items: baseline; gap: .01em; margin: 11% 0 0; font-family: 'Yuji Mai Cover', 'Hiragino Mincho ProN', serif; font-size: clamp(42px, 4vw, 55px); font-weight: 400; line-height: 1.35; white-space: nowrap; }
+.cover-front h1 span { display: inline-block; }
+.cover-front h1 span:nth-child(1) { transform: translateY(2px) rotate(-6deg); }
+.cover-front h1 span:nth-child(2) { transform: translateY(-4px) rotate(5deg); }
+.cover-front h1 span:nth-child(3) { transform: translateY(3px) rotate(-3deg); }
+.cover-front h1 span:nth-child(4) { transform: translateY(-2px) rotate(6deg); }
 .cover-back { background: #111; }
 .cover-back > span { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: 18px; }
 .profile-photo { display: block; width: min(60%, 190px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: center 62%; }
@@ -41,6 +47,7 @@
 .works-title-page { display: flex; flex-direction: column; justify-content: space-between; }
 .works-page { justify-content: space-between; }
 .works-page h2 { display: none; }
+.tgline-logo { display: block; width: 110px; height: 110px; object-fit: contain; }
 .works-page article h3 { margin: 0 0 20px; font-size: 28px; font-weight: 400; }
 .works-page article p { margin: 0 0 24px; color: #d0d0d0; font-size: 15px; line-height: 1.8; }
 .works-page article a { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; border-bottom: 1px solid #aaa; font-size: 13px; text-decoration: none; }
@@ -54,7 +61,8 @@
   .book-face { padding: 26px 22px; }
   .book-face-back { display: none; }
   .book-mobile-experience-leaf { display: block; z-index: 2; }
-  .cover-front h1 { font-size: 26px; }
+  .cover-front h1 { margin-top: 13%; font-size: clamp(36px, 10vw, 43px); }
+  .tgline-logo { width: 100px; height: 100px; }
   .page-content h2 { font-size: 15px; }
   .about-page p { font-size: 19px; }
   .mobile-profile { display: block; }

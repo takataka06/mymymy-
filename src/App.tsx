@@ -72,6 +72,7 @@ function WorksPage() {
   return (
     <div className="page-content works-page">
       <h2>Works</h2>
+      <img className="tgline-logo" src="/favicon.png" alt="TGline のロゴ" decoding="async" />
       <article>
         <h3>TGline</h3>
         <p>東北学院大生向けの情報共有アプリ。</p>
@@ -153,8 +154,7 @@ function App() {
 
               <div className="book-leaf book-cover">
                 <div className="book-face book-face-front cover-front">
-                  <span>Portfolio</span>
-                  <h1>髙木空河</h1>
+                  <h1 aria-label="髙木空河"><span aria-hidden="true">Ku</span><span aria-hidden="true">ga</span><span aria-hidden="true">Taka</span><span aria-hidden="true">gi</span></h1>
                 </div>
                 <div className="book-face book-face-back cover-back"><ProfilePhoto /><span>髙木空河</span></div>
               </div>
